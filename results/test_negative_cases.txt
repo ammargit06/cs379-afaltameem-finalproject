@@ -1,0 +1,37 @@
+﻿PS> python test_negative_cases.py
+Rejections through the pipeline and runtime APIs
+  stage                expected error       case
+  [PASS] PA2 lexer            LexError             invalid token '@'  `let attendees = @;`  -- LexError: Unexpected character '@' at line 1
+  [PASS] PA2 lexer            LexError             invalid token '$'  `let x = 3 $ 4;`  -- LexError: Unexpected character '$' at line 1
+  [PASS] PA3 parser           ParseError           malformed: missing operand  `let attendees = 2 + ;`  -- ParseError: Line 1: expected NUMBER, IDENT, or LPAREN, found SEMI (';').
+  [PASS] PA3 parser           ParseError           malformed: unclosed paren  `let x = (1 + 2;`  -- ParseError: Line 1: expected RPAREN, found SEMI (';').
+  [PASS] PA3 parser           ParseError           malformed: missing ';'  `let x = 1 let y = 2;`  -- ParseError: Line 1: expected SEMI, found LET ('let').
+  [PASS] PA4 name check       SemanticError        undeclared name 'group' (bad_name.txt)  -- SemanticError: Use of undeclared variable 'group' (line 2).
+  [PASS] PA4 name check       SemanticError        use before declaration  `let x = x;`  -- SemanticError: Use of undeclared variable 'x' (line 1).
+  [PASS] PA4 name check       SemanticError        assignment to undeclared  `total = 1;`  -- SemanticError: Use of undeclared variable 'total' (line 1).
+  [PASS] PA4 name check       SemanticError        duplicate declaration  `let a = 1; let a = 2;`  -- SemanticError: Duplicate declaration of 'a' (line 2; originally declared line 1).
+  [PASS] PA7 Closure.call     TypeError            wrong-arity call: Closure add(a, b) called with 1 arg  -- TypeError: expected 2 argument(s), got 1
+  [PASS] PA7 bind_parameters  TypeError            wrong-arity call: bind_parameters f(a, b) given 1 arg  -- TypeError: expected 2 argument(s), got 1
+  [PASS] PA8 dispatch         MethodNotFoundError  undefined method: Animal.fly()  -- MethodNotFoundError: class 'Animal' has no method 'fly' (not declared or inherited)
+  [PASS] PA7 evaluation       USIRuntimeError      division by zero  `let attendees = 1 / 0;`  -- USIRuntimeError: Line 1: division by zero.
+  [PASS] PA3 parser           ParseError           ext: const without name  `const = 8;`  -- ParseError: Line 1: expected IDENT, found ASSIGN ('=').
+  [PASS] PA3 parser           ParseError           ext: const without '='  `const limit 10;`  -- ParseError: Line 1: expected ASSIGN, found NUMBER ('10').
+  [PASS] PA3 parser           ParseError           ext: const without initializer  `const x = ;`  -- ParseError: Line 1: expected NUMBER, IDENT, or LPAREN, found SEMI (';').
+  [PASS] PA4 name check       SemanticError        ext: assignment to a const  -- SemanticError: Cannot assign to const 'max_groups' (line 3; declared const on line 1).
+  [PASS] PA4 name check       SemanticError        ext: duplicate const  `const a = 1; const a = 2;`  -- SemanticError: Duplicate declaration of 'a' (line 2; originally declared line 1).
+
+CLI exit status: python run_event.py examples/<file>
+  [PASS] event.txt                      exit 0 (expected 0)  -- attendees = 15
+  [PASS] event_five.txt                 exit 0 (expected 0)  -- attendees = 23
+  [PASS] const_event.txt                exit 0 (expected 0)  -- capacity = 30
+  [PASS] bad_token.txt                  exit 1 (expected 1)  -- examples/bad_token.txt: error [PA2 lexer]: Unexpected character '@' at line 1
+  [PASS] bad_syntax.txt                 exit 1 (expected 1)  -- examples/bad_syntax.txt: error [PA3 parser]: Line 1: expected NUMBER, IDENT, or LPAREN, found SEMI (';').
+  [PASS] bad_name.txt                   exit 1 (expected 1)  -- examples/bad_name.txt: error [PA4 name check]: Use of undeclared variable 'group' (line 2).
+  [PASS] zero_divide.txt                exit 1 (expected 1)  -- examples/zero_divide.txt: error [PA7 evaluation]: Line 1: division by zero.
+  [PASS] bad_const_syntax.txt           exit 1 (expected 1)  -- examples/bad_const_syntax.txt: error [PA3 parser]: Line 1: expected IDENT, found ASSIGN ('=').
+  [PASS] bad_const_missing_assign.txt   exit 1 (expected 1)  -- examples/bad_const_missing_assign.txt: error [PA3 parser]: Line 1: expected ASSIGN, found NUMBER ('10').
+  [PASS] bad_const_assign.txt           exit 1 (expected 1)  -- examples/bad_const_assign.txt: error [PA4 name check]: Cannot assign to const 'max_groups' (line 3; declared const on line 1).
+
+NEGATIVE_CASES_VERIFIED
+PS> $LASTEXITCODE
+0

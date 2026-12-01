@@ -1,0 +1,50 @@
+﻿PS> python run_event.py examples/event.txt
+attendees = 15
+PS> $LASTEXITCODE
+0
+
+PS> python run_event.py examples/event_five.txt
+attendees = 23
+PS> $LASTEXITCODE
+0
+
+PS> python run_event.py examples/const_event.txt
+capacity = 30
+PS> $LASTEXITCODE
+0
+
+PS> python run_event.py examples/bad_token.txt
+examples/bad_token.txt: error [PA2 lexer]: Unexpected character '@' at line 1
+PS> $LASTEXITCODE
+1
+
+PS> python run_event.py examples/bad_syntax.txt
+examples/bad_syntax.txt: error [PA3 parser]: Line 1: expected NUMBER, IDENT, or LPAREN, found SEMI (';').
+PS> $LASTEXITCODE
+1
+
+PS> python run_event.py examples/bad_name.txt
+examples/bad_name.txt: error [PA4 name check]: Use of undeclared variable 'group' (line 2).
+PS> $LASTEXITCODE
+1
+
+PS> python run_event.py examples/zero_divide.txt
+examples/zero_divide.txt: error [PA7 evaluation]: Line 1: division by zero.
+PS> $LASTEXITCODE
+1
+
+PS> python run_event.py examples/bad_const_syntax.txt
+examples/bad_const_syntax.txt: error [PA3 parser]: Line 1: expected IDENT, found ASSIGN ('=').
+PS> $LASTEXITCODE
+1
+
+PS> python run_event.py examples/bad_const_missing_assign.txt
+examples/bad_const_missing_assign.txt: error [PA3 parser]: Line 1: expected ASSIGN, found NUMBER ('10').
+PS> $LASTEXITCODE
+1
+
+PS> python run_event.py examples/bad_const_assign.txt
+examples/bad_const_assign.txt: error [PA4 name check]: Cannot assign to const 'max_groups' (line 3; declared const on line 1).
+PS> $LASTEXITCODE
+1
+

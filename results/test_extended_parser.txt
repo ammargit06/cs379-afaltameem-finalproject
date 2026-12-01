@@ -1,0 +1,31 @@
+﻿PS> python test_extended_parser.py
+Lexer (PA2) -- keyword recognition
+  [PASS] 'const' lexes as the CONST keyword
+  [PASS] 'constant' stays one IDENT (maximal munch, keyword not split out)
+Parser (PA3) -- positive AST-shape tests
+  [PASS] P1: `const x = 5;` -> Program([ConstDeclaration('x', Number(5))])
+  [PASS] P2: const initializer keeps precedence: (2 + 3) * 4 -> BinOp('*', BinOp('+'), 4)
+  [PASS] P3: mixed program keeps statement order Declaration, ConstDeclaration, Assignment
+  [PASS] P3: the const records its own line (2) and a '+' root with '*' nested on the right
+  [PASS] P4: whitespace and comments around a const are ignored
+Parser (PA3) -- negative tests (malformed const syntax must raise ParseError)
+  [PASS] N1: missing name        `const = 8;`
+  [PASS] N2: missing '='         `const limit 10;`
+  [PASS] N3: missing initializer `const x = ;`
+  [PASS] N4: missing ';'         `const x = 5`
+  [PASS] N5: number as name      `const 5 = 5;`
+  [PASS] N6: keyword as name     `const let = 1;`
+Evaluation (PA4 check -> PA7 Cells) -- valid const programs run end to end
+  [PASS] E1: examples/const_event.txt -> capacity = 30
+  [PASS] E1: the const itself evaluates to 8 and is stored in a PA7 Cell
+  [PASS] E2: `const base = 2; let total = base * 10; total = total + base;` -> total = 22
+  [PASS] E3: a lone const program binds k = 7
+Name check (PA4) -- const rules
+  [PASS] S1: assigning to a const is rejected before execution
+  [PASS] S2: `let` cannot redeclare a const name
+  [PASS] S3: a const initializer cannot use an undeclared name
+  [PASS] S4: a const can be read by later declarations (no false rejection)
+
+EXTENSION_VERIFIED
+PS> $LASTEXITCODE
+0

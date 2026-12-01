@@ -1,0 +1,20 @@
+﻿PS> python run_all_checks.py afaltameem
+[PASS] PA1  grammar                   exit=0  GRAMMAR_VERIFIED
+[PASS] PA2  lexer                     exit=0  ALL CHECKS PASSED -- PA02
+[PASS] PA3  parser                    exit=0  ALL CHECKS PASSED -- PA03
+[PASS] PA4  names                     exit=0  ALL CHECKS PASSED -- PA04
+[PASS] PA5  scope                     exit=0  ALL CHECKS PASSED -- PA05
+[PASS] PA6  frames                    exit=0  ACTIVATION_RECORD_VERIFIED
+[PASS] PA7  parameters/closures       exit=0  PARAMETER_BINDING_VERIFIED
+[PASS] PA8  dispatch                  exit=0  VTABLE_DISPATCH_VERIFIED
+[PASS] PA9  heap                      exit=0  GC_HEAP_VERIFIED
+[PASS] PA10 channels                  exit=0  CHANNEL_SYNC_VERIFIED
+[PASS] Ext  const parser/eval         exit=0  EXTENSION_VERIFIED
+[PASS] Neg  negative cases            exit=0  NEGATIVE_CASES_VERIFIED
+[PASS] Run  examples/event.txt        exit=0  attendees = 15
+[PASS] Run  examples/event_five.txt   exit=0  attendees = 23
+[PASS] Run  examples/const_event.txt  exit=0  capacity = 30
+
+15/15 checks passed.
+PS> $LASTEXITCODE
+0

@@ -1,0 +1,34 @@
+﻿PS> python test_scope_resolver.py
+Testing mode validation...
+
+  [PASS] an invalid mode string raises ValueError
+
+Testing static mode (lexical chain only)...
+
+  [PASS] static mode finds a name in the current scope
+  [PASS] static mode climbs to the lexical parent
+  [PASS] static mode raises SemanticError for an unresolvable name
+
+Testing dynamic mode (call stack, most-recent-first)...
+
+  [PASS] dynamic mode checks the MOST RECENT caller (index -1) first
+  [PASS] dynamic mode falls back through older callers if the newest doesn't define it
+  [PASS] dynamic mode falls back to the global environment
+  [PASS] dynamic mode raises SemanticError for an unresolvable name
+
+Replaying the Part A, Question 2 classic divergence case...
+
+  [PASS] static mode resolves B's free 'x' to the GLOBAL declaration (line 1)
+  [PASS] dynamic mode resolves B's free 'x' to A's LOCAL declaration (line 2)
+  [PASS] static and dynamic modes genuinely diverge on the same inputs
+
+Enter your USI username (e.g. cwill): 
+============================================================
+  ALL CHECKS PASSED -- PA05
+  STUDENT: ﻿afaltameem
+  SUCCESS TOKEN (paste this into Blackboard):
+  Q1MzNzl8UEEwNXzvu79hZmFsdGFtZWVtfFBBU1N8YTVhYTgwMzQ3OTYxZGFkZA==
+============================================================
+
+PS> $LASTEXITCODE
+0

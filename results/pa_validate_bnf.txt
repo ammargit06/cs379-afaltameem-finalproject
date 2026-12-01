@@ -1,0 +1,15 @@
+﻿PS> python validate_bnf.py usilang.bnf
+Validating usilang.bnf
+  [PASS] grammar file parses as BNF
+  [PASS] no non-terminal is defined twice
+  [PASS] every non-terminal used is defined
+  [PASS] every rule is reachable from <program>
+  [PASS] no left recursion (recursive-descent safe)
+  [PASS] every token class is emitted by lexer.py
+  [PASS] every quoted literal lexes to exactly one token
+  [PASS] every token the lexer emits appears in the grammar
+  rules: <program>, <statement>, <declaration>, <const_declaration>, <assignment>, <expr>, <term>, <factor>
+
+GRAMMAR_VERIFIED
+PS> $LASTEXITCODE
+0

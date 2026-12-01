@@ -1,0 +1,34 @@
+# USILang grammar (PA1, carried forward through PA10 + Final Project extension)
+#
+# Notation: <name> is a non-terminal, 'x' is a literal terminal,
+# UPPERCASE words are lexer token classes (see lexer.py), { ... } means
+# zero or more repetitions, | separates alternatives. Lines starting
+# with '#' are comments. The grammar has no left recursion, so each rule
+# maps onto one recursive-descent function in parser.py.
+
+<program>           ::= { <statement> }
+
+<statement>         ::= <declaration>
+                      | <const_declaration>
+                      | <assignment>
+
+<declaration>       ::= 'let' IDENT '=' <expr> ';'
+
+# Final Project extension: an immutable binding. PA4 rejects any later
+# <assignment> whose IDENT names a const.
+<const_declaration> ::= 'const' IDENT '=' <expr> ';'
+
+<assignment>        ::= IDENT '=' <expr> ';'
+
+<expr>              ::= <term> { ( '+' | '-' ) <term> }
+
+<term>              ::= <factor> { ( '*' | '/' ) <factor> }
+
+<factor>            ::= NUMBER
+                      | IDENT
+                      | '(' <expr> ')'
+
+# Token classes (lexer.py):
+#   NUMBER ::= [0-9]+                 unsigned integer
+#   IDENT  ::= [A-Za-z_][A-Za-z0-9_]* minus the reserved words 'let', 'const'
+#   whitespace [ \t\r\n] and '#'-to-end-of-line comments are discarded

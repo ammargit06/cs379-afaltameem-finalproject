@@ -1,0 +1,26 @@
+﻿PS> python test_parser.py
+Testing valid programs against expected AST shapes...
+
+  [PASS] 'x = 2 + 3 * 4;' parses with * nested deeper than + (correct precedence)
+  [PASS] '1 - 2 - 3' is left-associative: ((1 - 2) - 3)
+  [PASS] deeply nested parens collapse to the inner value
+  [PASS] multi-statement program produces 3 correctly-typed top-level statements
+
+Testing invalid programs raise ParseError...
+
+  [PASS] '(2 + 3;' raises ParseError
+  [PASS] 'let = 5;' raises ParseError
+  [PASS] 'x 5;' raises ParseError
+  [PASS] 'let x = 5' raises ParseError
+  [PASS] 'let x = ;' raises ParseError
+
+Enter your USI username (e.g. cwill): 
+============================================================
+  ALL CHECKS PASSED -- PA03
+  STUDENT: ﻿afaltameem
+  SUCCESS TOKEN (paste this into Blackboard):
+  Q1MzNzl8UEEwM3zvu79hZmFsdGFtZWVtfFBBU1N8ZTI5ZWM1ZWZmNzAwM2M0Ng==
+============================================================
+
+PS> $LASTEXITCODE
+0

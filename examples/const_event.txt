@@ -1,0 +1,5 @@
+# Extension: const declarations
+const seats_per_table = 8;
+let tables = 4;
+let capacity = tables * seats_per_table;
+capacity = capacity - 2;

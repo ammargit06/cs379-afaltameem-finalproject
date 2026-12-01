@@ -1,0 +1,24 @@
+﻿PS> python test_lexer.py
+Testing tokenize() against fixed snippets...
+
+  [PASS] tokenize('let x = 12 + y3;') matches expected token sequence
+  [PASS] tokenize('let letter = 1;') matches expected token sequence
+  [PASS] tokenize('let a = 1;\nlet b = 2;') matches expected token sequence
+  [PASS] tokenize('let x = 5; # a comment about x\nx = 6;') matches expected token sequence
+  [PASS] tokenize('(1 - 2) * 3 / 4;') matches expected token sequence
+  [PASS] tokenize('') matches expected token sequence
+
+Testing error handling...
+
+  [PASS] tokenize() raises LexError mentioning the offending character and line
+
+Enter your USI username (e.g. cwill): 
+============================================================
+  ALL CHECKS PASSED -- PA02
+  STUDENT: ﻿afaltameem
+  SUCCESS TOKEN (paste this into Blackboard):
+  Q1MzNzl8UEEwMnzvu79hZmFsdGFtZWVtfFBBU1N8M2JiYjlhZTNiNjUxM2MyNQ==
+============================================================
+
+PS> $LASTEXITCODE
+0

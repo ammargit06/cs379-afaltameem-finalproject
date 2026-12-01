@@ -1,0 +1,24 @@
+﻿PS> python test_gc.py
+Replaying the Part A, Question 1 alias/reassignment trace...
+
+  [PASS] after 'let a = Dog();': live_count == 1
+  [PASS] after 'let b = a;': D1 alive, live_count still 1
+  [PASS] after 'let c = Dog();': live_count == 2
+  [PASS] after 'b = c;': D1 still alive (a still holds it), live_count == 2
+  [PASS] after 'a = null;': D1 is freed
+  [PASS] after 'a = null;': live_count == 1 (only D2 remains)
+
+Testing cascading decref on a chained structure...
+
+  [PASS] chain of 3 allocated: live_count == 3
+  [PASS] dropping the head reference cascades to free the whole chain (live_count == 0)
+  [PASS] tail is no longer alive after the cascade
+
+Replaying the Part A, Question 2 cyclic-structure case (expected to leak)...
+
+  [PASS] refcounting ALONE does not collect the cycle -- both nodes remain alive after both variables go out of scope
+  (this is the expected, documented failure of pure reference counting -- not a bug in your GCHeap)
+
+GC_HEAP_VERIFIED
+PS> $LASTEXITCODE
+0

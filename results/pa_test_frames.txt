@@ -1,0 +1,26 @@
+﻿PS> python test_frames.py
+Running factorial(5) simulation...
+
+  [PASS] stack is empty after factorial(5) fully unwinds
+  [PASS] call stack reached exactly 5 live frames at maximum depth
+
+Checking dynamic_link correctness during a fresh factorial(4) run...
+
+  [PASS] each frame's dynamic_link matches the frame that actually called it
+  [PASS] the outermost frame's dynamic_link is None (nothing called it)
+
+Running the nested-function example...
+
+  [PASS] nested example: static_link points to the DEFINING scope (outer)
+  [PASS] nested example: dynamic_link points to the actual CALLER (relay)
+  [PASS] nested example: static_link and dynamic_link differ
+  [PASS] stack is empty after the nested example unwinds
+
+Testing CallStack.current()...
+
+  [PASS] current() returns the top frame without removing it
+  [PASS] current() didn't pop anything (stack still has 2 frames)
+
+ACTIVATION_RECORD_VERIFIED
+PS> $LASTEXITCODE
+0

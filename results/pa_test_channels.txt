@@ -1,0 +1,31 @@
+﻿PS> python test_channels.py
+Replaying the Part A, Question 1 bounded put/get trace...
+
+  [PASS] put(3) blocks while the capacity-2 buffer already holds 2 items
+  [PASS] first get() returns the OLDEST item (FIFO order: h1)
+  [PASS] put(3) unblocks and completes once a slot frees up
+  [PASS] remaining gets drain h2 then h3, in FIFO order
+  [PASS] bounded trace releases all references
+
+Testing close() semantics...
+
+  [PASS] get() on an empty, closed channel returns Channel.CLOSED instead of blocking
+  [PASS] get() still drains a value that was buffered before close()
+  [PASS] only after draining does get() return CLOSED
+  [PASS] close and drain leave no live handles
+  [PASS] a full channel blocks the second producer before close
+  [PASS] close wakes a blocked producer and rejects its put
+  [PASS] rejected put leaves the creator reference alive
+  [PASS] close preserves an already buffered value
+  [PASS] closed put path leaves no live handles
+
+Running producer/consumer stress test (300 values, 5 consumers, capacity-1 channel)...
+
+  [PASS] every one of 300 values delivered exactly once
+  [PASS] no handle was delivered twice
+  [PASS] GCHeap is fully drained after the run (no leaked references, nothing left buffered)
+  [PASS] driver terminated cleanly without deadlock (took 0.01s)
+
+CHANNEL_SYNC_VERIFIED
+PS> $LASTEXITCODE
+0

@@ -1,0 +1,1 @@
+let attendees = 1 / 0;

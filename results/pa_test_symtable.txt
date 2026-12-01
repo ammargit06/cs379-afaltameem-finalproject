@@ -1,0 +1,36 @@
+﻿PS> python test_symtable.py
+Testing Environment directly...
+
+  [PASS] resolve() finds a name defined in the same scope
+  [PASS] duplicate-declaration error mentions both line 4 and the original line 1
+  [PASS] resolve() climbs to the parent scope when not found locally
+  [PASS] shadowing a parent-scope name in a child scope does not raise
+  [PASS] resolve() raises SemanticError for a totally undefined name
+
+Testing check_program on valid programs...
+
+  [PASS] valid program checks cleanly: 'let x = 5;'
+  [PASS] valid program checks cleanly: 'let x = 5;\nlet y = x + 1;\nx = y * 2;'
+  [PASS] valid program checks cleanly: 'let a = 1;\nlet b = a + 1;\nlet c = a + b;'
+
+Replaying the Part A, Question 2 trace...
+
+  [PASS] redeclaring x on line 4 raises SemanticError mentioning lines 4 and 1
+
+Testing semantic errors are caught (use-before-declare, undeclared assignment)...
+
+  [PASS] 'y = x + 1;' raises SemanticError
+  [PASS] 'let x = x;' raises SemanticError
+  [PASS] 'let x = 1;
+y = x + 1;' raises SemanticError
+
+Enter your USI username (e.g. cwill): 
+============================================================
+  ALL CHECKS PASSED -- PA04
+  STUDENT: ﻿afaltameem
+  SUCCESS TOKEN (paste this into Blackboard):
+  Q1MzNzl8UEEwNHzvu79hZmFsdGFtZWVtfFBBU1N8NDc1ZjhiMmIyNmUzYzRmZQ==
+============================================================
+
+PS> $LASTEXITCODE
+0

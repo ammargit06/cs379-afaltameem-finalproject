@@ -1,0 +1,2 @@
+let groups = 3;
+let attendees = 2 + group * 4;

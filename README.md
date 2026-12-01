@@ -310,8 +310,4 @@ All files were produced from this final version, run from a **clean copy** of th
 
 **Tool:** Claude Code (Anthropic, model Claude Opus 5.5), in VS Code.
 
-**Prompt:** "I want you to follow the instructions made in the Workshop PDF to integrate USILang, and after that follow the Final Project PDF to complete it. Make sure everything stays in the Final Project folder." The workshop and final-project PDFs were attached.
-
 **What it did:** it compared the PA repositories with this folder to confirm these are the latest module versions, copied the original PA test harnesses in unchanged, and ran them. It wrote `run_event.py` (from the workshop's `run()` sketch), the `examples/` programs, `usilang.bnf` (reconstructed from `parser.py`), `validate_bnf.py`, `test_extended_parser.py`, `test_negative_cases.py`, `measure.py`, `run_all_checks.py` and this README. It implemented the `const` extension in `lexer.py`, `parser.py` and `symtable.py`. The PA1–PA10 implementations themselves are my own earlier work. I reviewed the generated code and outputs.
-
-**External resources:** the CS 379 Week 14 PA Integration Workshop handout and the Final Project handout. No other external code was used.
